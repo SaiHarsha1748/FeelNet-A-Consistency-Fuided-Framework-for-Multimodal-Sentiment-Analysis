@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Sentiment Analysis Graphs - FeelNet: Sentiment Analysis Framework</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Open+Sans&display=swap"
+        rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="../static/lib/animate/animate.min.css" rel="stylesheet">
+    <link href="../static/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="../static/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="../static/css/style.css" rel="stylesheet">
+
+    <style>
+        /* Lightbox Styles */
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            padding-top: 50px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(5px);
+        }
+
+        .lightbox-content {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 900px;
+            animation: zoom 0.3s;
+        }
+
+        @keyframes zoom {
+            from {
+                transform: scale(0)
+            }
+
+            to {
+                transform: scale(1)
+            }
+        }
+
+        .close-lightbox {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .close-lightbox:hover {
+            color: var(--primary);
+        }
+
+        .lightbox-nav {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            padding: 16px;
+            margin-top: -50px;
+            color: white;
+            font-weight: bold;
+            font-size: 30px;
+            transition: 0.6s ease;
+            user-select: none;
+            text-decoration: none;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-nav:hover {
+            background: var(--primary);
+        }
+
+        .prev-btn {
+            left: 20px;
+        }
+
+        .next-btn {
+            right: 20px;
+        }
+
+        #caption {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 700px;
+            text-align: center;
+            color: #ccc;
+            padding: 10px 0;
+            font-size: 20px;
+        }
+
+        .lightbox-thumb {
+            transition: 0.3s;
+        }
+
+        .lightbox-thumb:hover {
+            transform: scale(1.05);
+            filter: brightness(0.8);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner"
+        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;"></div>
+    </div>
+    <!-- Spinner End -->
+
+
+    <!-- Topbar Start -->
+    <div class="container-fluid bg-secondary top-bar wow fadeIn" data-wow-delay="0.1s">
+        <div class="row align-items-center h-100">
+            <div class="col-lg-4 text-center text-lg-start">
+                <a href="/">
+                    <h1 class="display-5 text-primary m-0">FeelNet</h1>
+                </a>
+            </div>
+
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+
+    <!-- Navbar Start -->
+    <div class="container-fluid bg-secondary px-0 wow fadeIn" data-wow-delay="0.1s">
+        <div class="nav-bar">
+            <nav class="navbar navbar-expand-lg bg-primary navbar-dark px-4 py-lg-0">
+                <h4 class="d-lg-none m-0">Menu</h4>
+                <button type="button" class="navbar-toggler me-0" data-bs-toggle="collapse"
+                    data-bs-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="navbar-nav" style="margin-left: auto;">
+                        <a href="/home" class="nav-item nav-link">Prediction</a>
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown">Graphs</a>
+                            <div class="dropdown-menu m-0">
+                                <a href="/graphs1" class="dropdown-item">Speech Analysis</a>
+                                <a href="/graphs2" class="dropdown-item active">Sentiment Analysis</a>
+                            </div>
+                        </div>
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Notebook</a>
+                            <div class="dropdown-menu m-0">
+                                <a href="../static/Speech_Emotion.html" class="dropdown-item">Speech Emotion</a>
+                                <a href="../static/Sentiment_Analysis.html" class="dropdown-item">Sentiment Analysis</a>
+                            </div>
+                        </div>
+                        <a href="/" class="nav-item nav-link">Signout</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+    <!-- Navbar End -->
+
+
+    <!-- Page Header Start -->
+    <div class="container-fluid page-header py-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container text-center py-4">
+            <h1 class="display-3 animated slideInDown">Sentiment Graphs</h1>
+            <nav aria-label="breadcrumb animated slideInDown">
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Graphs</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+
+    <!-- Event Start -->
+    <div class="container-fluid py-5">
+        <div class="container">
+            <div class="text-center mx-auto wow fadeIn" data-wow-delay="0.1s" style="max-width: 700px;">
+                <p class="section-title bg-white text-center text-primary px-3">Model Evaluation</p>
+                <h1 class="display-6 mb-4">Performance Metrics and Dataset Insights</h1>
+                <p class="text-muted fs-5">Explore the performance metrics, word clouds, and explainable AI insights of
+                    our Sentiment Analysis models for text classification.</p>
+            </div>
+
+            <div class="row g-4" id="gallery">
+                <!-- Class Distribution -->
+                <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.1s">
+                    <div class="event-item h-100 p-4">
+                        <img class="img-fluid w-100 mb-4 lightbox-thumb" src="../static/graphs/sentiment/download.png"
+                            alt="Class Distribution" style="height:300px; object-fit:cover; cursor: pointer;">
+                        <a href="#" class="h3 d-inline-block">Class Distribution</a>
+                        <p>Distribution of sentiment labels: Positive, Negative, and Neutral. The dataset is balanced to
+                            ensure the model generalizes well across diverse linguistic expressions and polarities.</p>
+                    </div>
+                </div>
+
+                <!-- WordCloud -->
+                <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.2s">
+                    <div class="event-item h-100 p-4">
+                        <img class="img-fluid w-100 mb-4 lightbox-thumb"
+                            src="../static/graphs/sentiment/download (1).png" alt="WordCloud"
+                            style="height:300px; object-fit:cover; cursor: pointer;">
+                        <a href="#" class="h3 d-inline-block">WordCloud</a>
+                        <p>Overall Word Cloud of All Cleaned Text. This visualization highlights the most frequent terms
+                            across the dataset, providing a high-level overview of the linguistic focus.</p>
+                    </div>
+                </div>
+
+                <!-- Confusion Matrix -->
+                <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.3s">
+                    <div class="event-item h-100 p-4">
+                        <img class="img-fluid w-100 mb-4 lightbox-thumb"
+                            src="../static/graphs/sentiment/download (2).png" alt="Confusion Matrix"
+                            style="height:300px; object-fit:cover; cursor: pointer;">
+                        <a href="#" class="h3 d-inline-block">Confusion Matrix</a>
+                        <p>Visualizes BERT's classification performance. It demonstrates high precision in
+                            distinguishing between neutral and polarized sentiments, with minimal overlap among
+                            categories.</p>
+                    </div>
+                </div>
+
+                <!-- Accuracy -->
+                <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.4s">
+                    <div class="event-item h-100 p-4">
+                        <img class="img-fluid w-100 mb-4 lightbox-thumb"
+                            src="../static/graphs/sentiment/download (3).png" alt="Accuracy"
+                            style="height:300px; object-fit:cover; cursor: pointer;">
+                        <a href="#" class="h3 d-inline-block">Accuracy</a>
+                        <p>BERT leads with 0.961 accuracy, followed closely by RoBERTa (0.955) and Electra (0.943).
+                            BiLSTM (0.941) and CNN+BiLSTM (0.920) show competitive results.</p>
+                    </div>
+                </div>
+
+                <!-- Precision -->
+                <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.5s">
+                    <div class="event-item h-100 p-4">
+                        <img class="img-fluid w-100 mb-4 lightbox-thumb"
+                            src="../static/graphs/sentiment/download (4).png" alt="Precision"
+                            style="height:300px; object-fit:cover; cursor: pointer;">
+                        <a href="#" class="h3 d-inline-block">Precision</a>
+                        <p>BERT maintains the highest precision at 0.959, demonstrating exceptional accuracy in positive
+                            sentiment identification, followed by RoBERTa at 0.953.</p>
+                    </div>
+                </div>
+
+                <!-- Recall -->
+                <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.6s">
+                    <div class="event-item h-100 p-4">
+                        <img class="img-fluid w-100 mb-4 lightbox-thumb"
+                            src="../static/graphs/sentiment/download (5).png" alt="Recall"
+                            style="height:300px; object-fit:cover; cursor: pointer;">
+                        <a href="#" class="h3 d-inline-block">Recall</a>
+                        <p>BERT leads with 0.958 recall, ensuring robust detection of sentiment across diverse contexts,
+                            with Electra (0.938) also showing high sensitivity.</p>
+                    </div>
+                </div>
+
+                <!-- F1 Score -->
+                <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.7s">
+                    <div class="event-item h-100 p-4">
+                        <img class="img-fluid w-100 mb-4 lightbox-thumb"
+                            src="../static/graphs/sentiment/download (6).png" alt="F1 Score"
+                            style="height:300px; object-fit:cover; cursor: pointer;">
+                        <a href="#" class="h3 d-inline-block">F1 Score</a>
+                        <p>BERT achieves a peak F1-score of 0.959, indicating a near-perfect balance between precision
+                            and recall, while RoBERTa follows closely at 0.952.</p>
+                    </div>
+                </div>
+
+                <!-- AUC Curve -->
+                <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.8s">
+                    <div class="event-item h-100 p-4">
+                        <img class="img-fluid w-100 mb-4 lightbox-thumb"
+                            src="../static/graphs/sentiment/download (7).png" alt="AUC Curve"
+                            style="height:300px; object-fit:cover; cursor: pointer;">
+                        <a href="#" class="h3 d-inline-block">AUC Curve</a>
+                        <p>RoBERTa attains the highest AUC of 0.993, showcasing its superior ability to distinguish
+                            between classes, with Electra (0.992) also excelling.</p>
+                    </div>
+                </div>
+
+                <!-- XAI SHAP -->
+                <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.9s">
+                    <div class="event-item h-100 p-4">
+                        <img class="img-fluid w-100 mb-4 lightbox-thumb"
+                            src="../static/graphs/sentiment/download (8).png" alt="XAI SHAP Values"
+                            style="height:300px; object-fit:cover; cursor: pointer;">
+                        <a href="#" class="h3 d-inline-block">XAI SHAP</a>
+                        <p>Top 20 Important Tokens based on Mean |SHAP Value|. This explainable AI insight reveals which
+                            words most strongly influence the model's sentiment predictions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    <!-- Event End -->
+
+
+
+
+
+    <!-- Footer Start -->
+    <div class="container-fluid footer py-3 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container">
+            <div class="copyright pt-4">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                        &copy; <a class="fw-semi-bold" href="#">FeelNet</a>, All Right Reserved.
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        Designed By <a class="fw-semi-bold" href="#">FeelNet</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+    <!-- Lightbox Modal -->
+    <div id="myLightbox" class="lightbox-modal" style="align-content: center;">
+        <span class="close-lightbox">&times;</span>
+        <a class="lightbox-nav prev-btn">&#10094;</a>
+        <a class="lightbox-nav next-btn">&#10095;</a>
+        <img class="lightbox-content" id="img01">
+        <div id="caption"></div>
+    </div>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../static/lib/wow/wow.min.js"></script>
+    <script src="../static/lib/easing/easing.min.js"></script>
+    <script src="../static/lib/waypoints/waypoints.min.js"></script>
+    <script src="../static/lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="../static/lib/counterup/counterup.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="../static/js/main.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            var modal = document.getElementById("myLightbox");
+            var modalImg = document.getElementById("img01");
+            var captionText = document.getElementById("caption");
+            var currentIndex = 0;
+            var images = $(".lightbox-thumb");
+
+            $(".lightbox-thumb").click(function () {
+                modal.style.display = "block";
+                modalImg.src = this.src;
+                captionText.innerHTML = this.alt;
+                currentIndex = images.index(this);
+            });
+
+            $(".close-lightbox").click(function () {
+                modal.style.display = "none";
+            });
+
+            $(".next-btn").click(function () {
+                currentIndex = (currentIndex + 1) % images.length;
+                updateLightbox();
+            });
+
+            $(".prev-btn").click(function () {
+                currentIndex = (currentIndex - 1 + images.length) % images.length;
+                updateLightbox();
+            });
+
+            function updateLightbox() {
+                modalImg.src = images[currentIndex].src;
+                captionText.innerHTML = images[currentIndex].alt;
+            }
+
+            $(window).click(function (event) {
+                if (event.target == modal) {
+                    modal.style.display = "none";
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

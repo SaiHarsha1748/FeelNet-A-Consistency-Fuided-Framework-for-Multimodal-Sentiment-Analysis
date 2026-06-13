@@ -1,0 +1,149 @@
+Emotion Detection:
+=================
+Dataset Link: https://www.kaggle.com/datasets/ejlok1/cremad/data
+
+1. Load the Dataset 
+
+2. Label Extraction
+	- Parse audio file names to extract emotion labels and construct a dataframe containing emotion classes and corresponding file paths.
+
+3. Data Visualization
+	- Analyze the emotion class distribution using count plots to understand dataset balance.
+
+4. Audio Exploration
+Load sample audio files and visualize:
+	- Waveform
+	- Mel-spectrogram
+	- MFCC features
+
+5. Data Augmentation
+Enhance dataset diversity using audio augmentation techniques:
+	- Noise addition
+	- Time stretching
+	- Time shifting
+	- Pitch shifting
+
+6. Feature Extraction
+Extract discriminative audio features:
+	- Zero Crossing Rate (ZCR)
+	- Root Mean Square Energy (RMSE)
+	- Mel-Frequency Cepstral Coefficients (MFCC)
+Combine features from original and augmented audio samples.
+
+7. Feature Dataset Creation
+	- Iterate through all audio files, 
+	- extract features, 
+	- assign emotion labels, 
+	- store the resulting dataset in CSV format.
+
+8. Data Cleaning
+Handle missing values, remove inconsistencies, and prepare a clean feature dataset for modeling.
+
+9. Data Preparation
+	- Split the dataset into features (X) and labels (Y), 
+	- apply one-hot encoding, 
+	- perform train–test splitting, 
+	- normalize features using scaling techniques.
+
+10. Callbacks Configuration
+Configure training callbacks:
+	- EarlyStopping to prevent overfitting
+	- ReduceLROnPlateau to optimize learning rate adaptation
+
+11. Model Training
+	- KNN
+	- SVM
+	- LDA
+	- RDA
+	- Xgboost
+	- CNN
+	- DNN
+
+12. Model evaluation
+	- Metrics : Accuracy, Precision, Recall, F1-score, ROC-AUC
+	- Confusion matrix
+
+13. Model comparison
+	- Tables and graphs
+
+14. Model Saving
+	- Save trained models for deployment
+
+15. Performance Visualization
+	- Visualize and compare model performance using bar plots and graphs for all evaluation metrics.
+
+
+===================================================================================================================================
+
+Sentiment Analysis:
+===================
+Dataset Link : https://www.kaggle.com/datasets/a61979992/cmu-mosi?select=label.csv
+
+1. Load the dataset
+
+2. Data exploration
+	- Class distribution
+	- Sentence length
+	- Word clouds
+
+3. Text preprocessing
+	- Remove URLs, mentions, hashtags, emojis, punctuation
+	- Lowercasing and whitespace removal
+
+4. Label encoding
+	- LabelEncoder
+
+5. Data balancing
+	- Oversampling to balance classes
+
+6. Train–test split
+	- 80/20 split
+
+7. Tokenization
+	- Pretrained tokenizers(BERT, RoBERTa, ELECTRA)
+	- Max length = 128
+
+8. Model implementation
+	- BERT
+	- BiLSTM
+	- CNN-BiLSTM
+	- RoBERTa
+	- ELECTRA
+
+9. Model training
+	- Cross-entropy loss
+	- 5 epochs
+
+10. Model evaluation
+	- Metrics : Accuracy, Precision, Recall, F1-score, ROC-AUC
+	- Confusion matrix
+
+11. Model comparison
+	- Tables and graphs
+
+12. Explainable AI
+	- LIME
+	- SHAP
+
+12. Model saving
+	- Save trained models for deployment
+
+
+
+Front-end:
+==========
+1.The frontend is developed using the Flask framework, with user registration and login functionality supported by an SQLite database.
+2.The user uploads record audio through the web interface.
+3.The uploaded audio is preprocessed and passed to the trained model for prediction.
+4.Confidence checks are applied to ensure reliable predictions:
+5.The final output is displayed on the frontend, including:
+	- Predicted emotion class
+	- Sentiment class
+
+Extension: 
+==========
+	FeelNet is a semi-supervised multimodal sentiment analysis framework that uses a teacher–student model with synergy consistency to effectively learn emotions from text, audio, and video even with limited or missing data.
+	
+	As an extension we used CREMA dataset and built deep learning CNN model. For our CNN models achieved an impressive accuracy is 97% for emotion detection. For text data our BERT model achieved highest accuracy
+
+	Furthermore, the Flask framework was utilized to develop an interactive user interface that allows users to provide audio inputs and obtain predictions using the trained models on the dataset.

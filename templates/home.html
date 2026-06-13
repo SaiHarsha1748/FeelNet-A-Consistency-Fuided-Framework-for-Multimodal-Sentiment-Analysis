@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Home - FeelNet: Multimodal Sentiment Analysis Framework</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Open+Sans&display=swap"
+        rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="../static/lib/animate/animate.min.css" rel="stylesheet">
+    <link href="../static/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="../static/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="../static/css/style.css" rel="stylesheet">
+
+    <style>
+        .project-pill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 1rem 3rem rgba(0, 0, 0, .1) !important;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        }
+
+        .project-pill-card:hover .icon-box {
+            background-color: #fdf8ea !important;
+        }
+
+        .project-pill-card:hover .icon-box i {
+            color: var(--bs-secondary) !important;
+        }
+
+        /* Analyzer Styles */
+        .mode-btn.active {
+            background-color: white !important;
+            color: black !important;
+            border-color: white !important;
+        }
+
+        .mic-icon-circle:hover {
+            background: var(--primary) !important;
+        }
+
+        .mic-icon-circle:hover i {
+            color: rgb(26, 104, 91) !important;
+        }
+
+        .border-dashed:hover {
+            border-color: var(--primary) !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner"
+        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;"></div>
+    </div>
+    <!-- Spinner End -->
+
+
+    <!-- Topbar Start -->
+    <div class="container-fluid bg-secondary top-bar wow fadeIn" data-wow-delay="0.1s">
+        <div class="row align-items-center h-100">
+            <div class="col-lg-4 text-center text-lg-start">
+                <a href="/">
+                    <h1 class="display-5 text-primary m-0">FeelNet</h1>
+                </a>
+            </div>
+
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+
+    <!-- Navbar Start -->
+    <div class="container-fluid bg-secondary px-0 wow fadeIn" data-wow-delay="0.1s">
+        <div class="nav-bar">
+            <nav class="navbar navbar-expand-lg bg-primary navbar-dark px-4 py-lg-0">
+                <h4 class="d-lg-none m-0">Menu</h4>
+                <button type="button" class="navbar-toggler me-0" data-bs-toggle="collapse"
+                    data-bs-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="navbar-nav" style="margin-left: auto;">
+                        <a href="/home" class="nav-item nav-link active">Prediction</a>
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Graphs</a>
+                            <div class="dropdown-menu m-0">
+                                <a href="/graphs1" class="dropdown-item">Speech Analysis</a>
+                                <a href="/graphs2" class="dropdown-item">Sentiment Analysis</a>
+                            </div>
+                        </div>
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Notebook</a>
+                            <div class="dropdown-menu m-0">
+                                <a href="../static/Speech_Emotion.html" class="dropdown-item">Speech Emotion</a>
+                                <a href="../static/Sentiment_Analysis.html" class="dropdown-item">Sentiment Analysis</a>
+                            </div>
+                        </div>
+                        <a href="/" class="nav-item nav-link">Signout</a>
+                    </div>
+            </nav>
+        </div>
+    </div>
+    <!-- Navbar End -->
+
+
+    <!-- Carousel Start -->
+    <div class="container-fluid p-0 wow fadeIn" data-wow-delay="0.1s">
+        <div class="owl-carousel header-carousel py-5">
+            <div class="container py-5">
+                <div class="row g-5 align-items-center">
+                    <div class="col-lg-6">
+                        <div class="carousel-text">
+                            <h1 class="display-5 text-uppercase mb-3">FeelNet: A Consistency-Guided Framework for
+                                Multimodal Sentiment Analysis</h1>
+                            <p class="fs-5 mb-5">Analysing emotional consistency across speech and text to provide
+                                high-accuracy sentiment monitoring and prediction.</p>
+                            <div class="d-flex">
+                                <a class="btn btn-primary py-3 px-4 me-3" href="">Read More</a>
+                                <a class="btn btn-secondary py-3 px-4" href="">Get Started</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="carousel-img">
+                            <img class="img-fluid w-100" src="../static/img/sentence.jpg" alt="Image">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container py-5">
+                <div class="row g-5 align-items-center">
+                    <div class="col-lg-6">
+                        <div class="carousel-text">
+                            <h1 class="display-5 text-uppercase mb-3">Multimodal Emotion Recognition</h1>
+                            <p class="fs-5 mb-5">Harnessing advanced deep learning models like BERT and CNN to extract
+                                emotional cues from both audio signals and linguistic patterns.</p>
+                            <div class="d-flex">
+                                <a class="btn btn-primary py-3 px-4 me-3" href="">Read More</a>
+                                <a class="btn btn-secondary py-3 px-4" href="">Get Started</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="carousel-img">
+                            <img class="img-fluid w-100" src="../static/img/analyse-sentences.jpg" alt="Image">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Carousel End -->
+
+
+    <div class="container py-5 mt-4 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="prediction-card bg-white shadow-lg overflow-hidden" style="border-radius: 20px;">
+                    <div class="row g-0">
+                        <div
+                            class="col-md-4 bg-primary p-5 d-flex flex-column justify-content-center text-white text-center">
+                            <h2 class="text-white mb-4">FeelNet Analyzer</h2>
+                            <p class="mb-4">Choose your analysis mode to begin. Upload an audio file or record live audio for sentiment prediction.</p>
+                            <div class="d-grid gap-3">
+                                <button class="btn btn-outline-light py-3 active mode-btn" id="speechToggle">
+                                    <i class="fas fa-upload me-2"></i> Audio Upload
+                                </button>
+                                <button class="btn btn-outline-light py-3 mode-btn" id="sentimentToggle">
+                                    <i class="fas fa-microphone-alt me-2"></i> Audio Recording
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-8 p-5">
+                            <!-- Error Message Display -->
+                            {% if error_message %}
+                            <div class="alert alert-warning alert-dismissible fade show" role="alert" style="border-radius: 10px;">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                <strong>Info:</strong> {{ error_message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                            {% endif %}
+
+                            <!-- Audio Upload Form -->
+                            <div id="speechFormSection">
+                                <h3 class="text-primary mb-4">Audio Upload</h3>
+                                <p class="text-muted mb-4">Upload an audio file for sentiment prediction analysis.</p>
+                                <form id="speechForm" action="/predict_audio" method="POST" enctype="multipart/form-data" onsubmit="return validateUpload()">
+                                    
+                                    <div class="mb-4">
+                                        <label class="form-label fw-bold">Upload Audio File (.wav, .mp3)</label>
+                                        <input type="file" class="form-control" name="audio" id="uploadAudioInput" accept="audio/*" required>
+                                    </div>
+                                    <button type="submit"
+                                        class="btn btn-primary w-100 py-3 rounded-pill fw-bold">Upload & Predict</button>
+                                </form>
+                            </div>
+
+                            <!-- Audio Recording Forms -->
+                            <div id="sentimentFormSection" style="display: none;">
+                                <h3 class="text-secondary mb-4">Audio Recording</h3>
+                                
+                                
+
+                                <!-- Audio Recording Form -->
+                                <div>
+                                    <h4 class="text-secondary mb-3">Record Audio</h4>
+                                    <p class="text-muted mb-4">Record live audio for sentiment prediction analysis.</p>
+                                    <form id="audioRecordForm" action="/predict_audio" method="POST" enctype="multipart/form-data" onsubmit="return validateRecording()">
+                                        <div class="mb-4 text-center p-4 border-dashed rounded-3"
+                                            style="border: 2px dashed #dee2e6; background: #f8f9fa;">
+                                            <div class="mic-icon-circle mb-3 mx-auto" id="recordButton"
+                                                style="width: 80px; height: 80px; background: #e9ecef; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.3s;">
+                                                <i class="fas fa-microphone text-secondary fs-1"></i>
+                                            </div>
+                                            <p class="small text-muted mb-0">Record Live Audio (Click to Start/Stop)</p>
+                                            <audio id="audioPlayback" controls class="mt-3" style="display: none; width: 100%;"></audio>
+                                            <input type="file" name="audio" id="recordedAudioInput" style="display: none;" accept="audio/*">
+                                        </div>
+                                        <button type="submit"
+                                            class="btn btn-secondary w-100 py-3 rounded-pill fw-bold text-white">
+                                            <i class="fas fa-paper-plane me-2"></i>Predict Sentiment
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Pillar Cards Start -->
+    <div class="container pb-5 mb-5">
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="project-pill-card h-100 p-5 bg-white shadow-sm text-center border-0"
+                    style="border-radius: 20px; transition: 0.4s;">
+                    <div class="icon-box bg-light rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center"
+                        style="width: 80px; height: 80px;">
+                        <i class="fas fa-layer-group text-primary fs-2"></i>
+                    </div>
+                    <h4 class="mb-3">Multimodal Fusion</h4>
+                    <p class="text-muted mb-0">FeelNet synergizes acoustic features from CNNs and linguistic patterns
+                        from BERT, providing a holistic view of human emotion.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                <div class="project-pill-card h-100 p-5 bg-white shadow-sm text-center border-0"
+                    style="border-radius: 20px; transition: 0.4s;">
+                    <div class="icon-box bg-light rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center"
+                        style="width: 80px; height: 80px;">
+                        <i class="fas fa-balance-scale text-primary fs-2"></i>
+                    </div>
+                    <h4 class="mb-3">Consistency Guided</h4>
+                    <p class="text-muted mb-0">A unique framework that measures emotional alignment between speech and
+                        text to refine prediction confidence and reliability.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                <div class="project-pill-card h-100 p-5 bg-white shadow-sm text-center border-0"
+                    style="border-radius: 20px; transition: 0.4s;">
+                    <div class="icon-box bg-light rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center"
+                        style="width: 80px; height: 80px;">
+                        <i class="fas fa-chart-line text-primary fs-2"></i>
+                    </div>
+                    <h4 class="mb-3">SOTA Performance</h4>
+                    <p class="text-muted mb-0">Achieving a peak accuracy of 96.1%, our transformer-based architecture
+                        sets new benchmarks in multimodal sentiment analysis.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Project Pillar Cards End -->
+
+    <!-- Footer Start -->
+    <div class="container-fluid footer py-3 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container">
+            <div class="copyright pt-4">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                        &copy; <a class="fw-semi-bold" href="#">FeelNet</a>, All Right Reserved.
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        Designed By <a class="fw-semi-bold" href="#">FeelNet</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../static/lib/wow/wow.min.js"></script>
+    <script src="../static/lib/easing/easing.min.js"></script>
+    <script src="../static/lib/waypoints/waypoints.min.js"></script>
+    <script src="../static/lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="../static/lib/counterup/counterup.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="../static/js/main.js"></script>
+
+    <!-- Custom Interaction Script -->
+    <script>
+        $(document).ready(function () {
+            // Toggle Logic
+            $('#speechToggle').click(function () {
+                $('.mode-btn').removeClass('active');
+                $(this).addClass('active');
+                $('#speechFormSection').fadeIn();
+                $('#sentimentFormSection').hide();
+            });
+
+            $('#sentimentToggle').click(function () {
+                $('.mode-btn').removeClass('active');
+                $(this).addClass('active');
+                $('#sentimentFormSection').fadeIn();
+                $('#speechFormSection').hide();
+            });
+
+            // Audio Recording Variables
+            let mediaRecorder = null;
+            let audioChunks = [];
+            let isRecording = false;
+            let recordedBlob = null;
+            let recordingStartTime = null;
+            let recordingDuration = 0;
+
+            // Function to show error message
+            function showError(message, section = 'sentimentFormSection') {
+                // Remove existing alerts in the specified section
+                $(`#${section} .alert`).remove();
+                // Create and show new alert
+                const alertHtml = `
+                    <div class="alert alert-warning alert-dismissible fade show" role="alert" style="border-radius: 10px; margin-bottom: 20px;">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>Info:</strong> ${message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                `;
+                $(`#${section}`).prepend(alertHtml);
+            }
+
+            // Validation function for audio upload form
+            window.validateUpload = function() {
+                const audioInput = document.getElementById('uploadAudioInput');
+                
+                if (!audioInput || !audioInput.files || audioInput.files.length === 0) {
+                    showError('Please select an audio file to upload.', 'speechFormSection');
+                    return false;
+                }
+
+                const audioFile = audioInput.files[0];
+                
+                // Check file size (should be at least 1KB)
+                if (!audioFile || audioFile.size < 1024) {
+                    showError('Audio file is too small or empty. Please select a valid audio file.', 'speechFormSection');
+                    return false;
+                }
+
+                // Check file type
+                if (!audioFile.type.startsWith('audio/') && 
+                    !audioFile.name.match(/\.(wav|mp3|m4a|ogg|flac)$/i)) {
+                    showError('Invalid audio format. Please select a valid audio file (.wav, .mp3, etc.).', 'speechFormSection');
+                    return false;
+                }
+
+                return true;
+            };
+
+            // Audio Recording for Sentiment Form
+            $('#recordButton').on('click', async function () {
+                if (!isRecording) {
+                    // Start Recording
+                    try {
+                        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                        mediaRecorder = new MediaRecorder(stream);
+                        audioChunks = [];
+                        recordingStartTime = Date.now();
+
+                        mediaRecorder.ondataavailable = (event) => {
+                            if (event.data && event.data.size > 0) {
+                                audioChunks.push(event.data);
+                            }
+                        };
+
+                        mediaRecorder.onstop = () => {
+                            recordingDuration = (Date.now() - recordingStartTime) / 1000; // Duration in seconds
+                            
+                            // Check if recording has data
+                            if (audioChunks.length === 0) {
+                                showError('No audio data recorded. Please try recording again.');
+                                stream.getTracks().forEach(track => track.stop());
+                                return;
+                            }
+
+                            try {
+                                recordedBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                                
+                                // Check if blob is valid and has minimum size (at least 1KB)
+                                if (!recordedBlob || recordedBlob.size < 1024) {
+                                    showError('Audio recording is too short or empty. Please record at least 1-2 seconds of clear speech.');
+                                    stream.getTracks().forEach(track => track.stop());
+                                    return;
+                                }
+
+                                // Check minimum duration (at least 1 second)
+                                if (recordingDuration < 1) {
+                                    showError('Recording is too short. Please record at least 1-2 seconds of clear speech.');
+                                    stream.getTracks().forEach(track => track.stop());
+                                    return;
+                                }
+
+                                const audioUrl = URL.createObjectURL(recordedBlob);
+                                $('#audioPlayback').attr('src', audioUrl).show();
+                                
+                                // Create a File from the blob for form submission
+                                const audioFile = new File([recordedBlob], 'recording.wav', { type: 'audio/wav' });
+                                const dataTransfer = new DataTransfer();
+                                dataTransfer.items.add(audioFile);
+                                $('#recordedAudioInput')[0].files = dataTransfer.files;
+                                
+                                // Clear any previous errors
+                                $('.alert').remove();
+                                
+                                stream.getTracks().forEach(track => track.stop());
+                            } catch (error) {
+                                showError('Error processing recorded audio: ' + error.message);
+                                stream.getTracks().forEach(track => track.stop());
+                            }
+                        };
+
+                        mediaRecorder.onerror = (event) => {
+                            showError('Error during recording: ' + event.error);
+                            isRecording = false;
+                            $('#recordButton').find('i').removeClass('fa-stop').addClass('fa-microphone');
+                            $('#recordButton').css('background', '#e9ecef');
+                            $('#recordButton').siblings('p').text('Record Live Audio (Click to Start/Stop)');
+                        };
+
+                        mediaRecorder.start();
+                        isRecording = true;
+                        $(this).find('i').removeClass('fa-microphone').addClass('fa-stop');
+                        $(this).css('background', '#dc3545');
+                        $(this).siblings('p').text('Recording... Click to Stop');
+                        // Clear any previous errors when starting new recording
+                        $('.alert').remove();
+                    } catch (error) {
+                        showError('Error accessing microphone: ' + error.message + '. Please ensure microphone permissions are granted.');
+                    }
+                } else {
+                    // Stop Recording
+                    if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                        mediaRecorder.stop();
+                        isRecording = false;
+                        $('#recordButton').find('i').removeClass('fa-stop').addClass('fa-microphone');
+                        $('#recordButton').css('background', '#e9ecef');
+                        $('#recordButton').siblings('p').text('Record Live Audio (Click to Start/Stop)');
+                    }
+                }
+            });
+
+            // Enhanced validation function for recording form
+            window.validateRecording = function() {
+                const audioInput = document.getElementById('recordedAudioInput');
+                
+                // Check if audio file exists
+                if (!audioInput || !audioInput.files || audioInput.files.length === 0) {
+                    showError('Please record audio first before submitting.');
+                    return false;
+                }
+
+                const audioFile = audioInput.files[0];
+                
+                // Check file size (should be at least 1KB)
+                if (!audioFile || audioFile.size < 1024) {
+                    showError('Audio recording is too short or empty. Please record at least 1-2 seconds of clear speech.');
+                    return false;
+                }
+
+                // Check if recording duration was tracked and is valid
+                if (recordingDuration < 1) {
+                    showError('Recording is too short. Please record at least 1-2 seconds of clear speech.');
+                    return false;
+                }
+
+                // Validate audio file type
+                if (!audioFile.type.startsWith('audio/') && !audioFile.name.endsWith('.wav')) {
+                    showError('Invalid audio format. Please record again.');
+                    return false;
+                }
+
+                return true;
+            };
+        });
+    </script>
+</body>
+
+</html>

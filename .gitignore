@@ -1,0 +1,7 @@
+*.pth
+*.h5
+*.mp4
+AudioWAV/
+Dataset/
+__pycache__/
+.ipynb_checkpoints/
